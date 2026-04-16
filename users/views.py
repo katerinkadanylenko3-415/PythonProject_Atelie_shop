@@ -3,7 +3,7 @@ from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
 
 from services.forms import DesignerProfileForm, PostForm
-from services.models import Order, Post
+from services.models import Order, Post, DesignerProfile
 from .forms import ExtendedRegistrationForm
 from .models import Profile
 
@@ -25,25 +25,30 @@ def register(request):
 
 @login_required
 def designer_dashboard(request):
-    profile = getattr(request.user, "designer_profile", None)
+    try:
+        profile = request.user.designer_profile
+    except DesignerProfile.DoesNotExist:
+        profile = None
 
     if request.method == "POST":
         if profile is None:
-            profile_form = DesignerProfileForm(request.POST)
-            post_form = None
+            profile_form = DesignerProfileForm(request.POST, request.FILES)
             if profile_form.is_valid():
                 new_profile = profile_form.save(commit=False)
                 new_profile.user = request.user
-                new_profile.save()
+                if not DesignerProfile.objects.filter(user=request.user).exists():
+                    new_profile.save()
+
                 return redirect("designer_dashboard")
+            post_form = None
         else:
             post_form = PostForm(request.POST, request.FILES)
-            profile_form = None
             if post_form.is_valid():
                 post = post_form.save(commit=False)
                 post.designer = profile
                 post.save()
                 return redirect("designer_dashboard")
+            profile_form = None
     else:
         profile_form = DesignerProfileForm() if profile is None else None
         post_form = PostForm() if profile is not None else None
@@ -60,6 +65,7 @@ def designer_dashboard(request):
             "posts": posts,
         },
     )
+
 
 
 @login_required
@@ -81,12 +87,12 @@ def switch_role(request):
     profile = request.user.profile
     if profile.role == "customer":
         profile.role = "designer"
-        request.session["is_designer_mode"] = True # Синхронізуємо
+        request.session["is_designer_mode"] = True
     else:
         profile.role = "customer"
-        request.session["is_designer_mode"] = False # Синхронізуємо
+        request.session["is_designer_mode"] = False
     profile.save()
-    return redirect("home") # Повертаємо на головну, щоб навбар оновився
+    return redirect("home")
 
 
 @login_required

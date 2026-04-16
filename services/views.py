@@ -189,9 +189,7 @@ from django.shortcuts import get_object_or_404
 
 
 def designer_detail(request, slug):
-    # Шукаємо профіль за слагом
     designer = get_object_or_404(DesignerProfile, slug=slug)
-    # Отримуємо всі пости цього автора
     posts = Post.objects.filter(designer=designer).order_by('-created_at')
 
     return render(request, 'services/designer_detail.html', {

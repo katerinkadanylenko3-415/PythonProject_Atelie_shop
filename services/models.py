@@ -1,3 +1,5 @@
+import uuid
+
 from django.db import models
 from django.conf import settings
 from django.template.defaultfilters import slugify
@@ -92,7 +94,6 @@ class DesignerProfile(models.Model):
     phone = models.CharField(max_length=20, verbose_name="Номер телефону")
     email = models.EmailField(verbose_name="Емейл")
 
-    # Використовуємо slug для URL
     brand_name = models.CharField(max_length=100, default="Майстер", verbose_name="Назва бренду")
     slug = models.SlugField(unique=True, blank=True, null=True, verbose_name="Слаг для посилання")
 
@@ -107,12 +108,18 @@ class DesignerProfile(models.Model):
 
     def save(self, *args, **kwargs):
         if not self.slug:
-            # Генеруємо слаг з brand_name, якщо він не введений вручну
-            self.slug = slugify(self.brand_name)
+            base_slug = slugify(self.brand_name)
+            self.slug = base_slug
+            # Перевірка: якщо такий слаг вже зайнятий, додаємо унікальний хвіст
+            while DesignerProfile.objects.filter(slug=self.slug).exists():
+                self.slug = f"{base_slug}-{uuid.uuid4().hex[:4]}"
         super().save(*args, **kwargs)
 
     def __str__(self):
         return f"{self.brand_name} (@{self.user.username})"
+
+
+
 
 
 class Post(models.Model):
@@ -127,7 +134,7 @@ class Post(models.Model):
         return self.likes.count()
 
     def __str__(self):
-        return f"Пост від {self.designer.nickname} - {self.created_at.strftime('%d.%m.%Y')}"
+        return f"Пост від {self.designer.brand_name} - {self.created_at.strftime('%d.%m.%Y')}"
 
 
 

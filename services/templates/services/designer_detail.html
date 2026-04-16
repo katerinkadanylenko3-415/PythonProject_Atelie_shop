@@ -2,21 +2,56 @@
 
 {% block content %}
 <div class="container py-5 text-center">
-    <h2 class="fw-bold mb-2">{{ designer.user.username }}</h2>
+    <h2 class="fw-bold mb-2">{{ designer.brand_name|default:designer.user.username }}</h2>
     <p class="text-muted">{{ designer.specialization }}</p>
     <hr class="mx-auto" style="width: 50px; height: 2px; background-color: #212529;">
-    
+
     <div class="row row-cols-1 row-cols-md-3 g-4 mt-4">
         {% for post in posts %}
             <div class="col">
                 <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
-                    <img src="{{ post.image.url }}" class="card-img-top" style="height: 300px; object-fit: contain; background: #f8f9fa;">
-                    <div class="card-body">
-                        <h6 class="fw-bold mb-0">{{ post.title }}</h6>
+                    {% if post.image %}
+                        <img src="{{ post.image.url }}" class="card-img-top" style="height: 300px; object-fit: contain; background: #f8f9fa;">
+                    {% endif %}
+
+                    <div class="card-body d-flex flex-column">
+                        <h6 class="fw-bold mb-3">{{ post.title|default:"Робота майстра" }}</h6>
+
+                        <div class="mt-auto pt-2 border-top d-flex justify-content-between align-items-center">
+                            <a href="{% url 'like_post' post.id %}" class="text-decoration-none d-flex align-items-center">
+                                {% if user.is_authenticated %}
+                                    {% if user in post.likes.all %}
+                                        <i class="bi bi-heart-fill text-danger fs-5"></i>
+                                    {% else %}
+                                        <i class="bi bi-heart text-dark fs-5"></i>
+                                    {% endif %}
+                                {% else %}
+                                    <i class="bi bi-heart text-muted fs-5"></i>
+                                {% endif %}
+                                <span class="ms-2 fw-bold text-dark">{{ post.total_likes }}</span>
+                            </a>
+
+                            <small class="text-muted" style="font-size: 0.8rem;">
+                                <i class="bi bi-calendar3 me-1"></i>{{ post.created_at|date:"d.m.Y" }}
+                            </small>
+                        </div>
                     </div>
                 </div>
             </div>
         {% endfor %}
     </div>
 </div>
+
+<style>
+
+    .card {
+        transition: transform 0.3s ease;
+    }
+    .card:hover {
+        transform: translateY(-5px);
+    }
+    .text-decoration-none:hover .bi-heart {
+        color: #dc3545 !important;
+    }
+</style>
 {% endblock %}

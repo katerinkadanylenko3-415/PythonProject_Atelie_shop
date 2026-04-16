@@ -22,7 +22,10 @@
                 <div class="card-body d-flex flex-column">
 
                     <div class="mb-2">
-                        <a href="{% url 'designer_detail' post.designer.slug %}" class="text-decoration-none">
+                        {% if post.designer.slug %}
+    <a href="{% url 'designer_detail' post.designer.slug %}" class="text-decoration-none">
+{% else %}
+    <a href="#" class="text-decoration-none"> {% endif %}
                             <span class="fw-bold text-dark">@{{ post.designer.brand_name|default:post.designer.user.username }}</span>
                         </a>
                     </div>

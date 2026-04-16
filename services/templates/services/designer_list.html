@@ -36,12 +36,12 @@ document.querySelectorAll('.subscribe-btn').forEach(button => {
         fetch(`/subscribe/${designerId}/`)
             .then(response => response.json())
             .then(data => {
-                // Оновлюємо текст кнопки
+
                 this.innerText = data.subscribed ? 'Відписатися' : 'Підписатися';
                 this.classList.toggle('btn-dark', data.subscribed);
                 this.classList.toggle('btn-outline-dark', !data.subscribed);
 
-                // Оновлюємо число підписників
+
                 document.getElementById(`count-${designerId}`).innerText = data.followers_count;
             });
     });

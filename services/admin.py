@@ -42,9 +42,6 @@ from .models import DesignerProfile  # Імпортуємо твою модел�
 
 @admin.register(DesignerProfile)
 class DesignerProfileAdmin(admin.ModelAdmin):
-    # Відображаємо корисні колонки у списку
     list_display = ('user', 'brand_name', 'slug')
-    # Дозволяємо редагувати бренд та слаг
     fields = ('user', 'brand_name', 'slug', 'specialization')
-    # Автоматично заповнювати слаг, коли пишеш назву бренду
     prepopulated_fields = {'slug': ('brand_name',)}

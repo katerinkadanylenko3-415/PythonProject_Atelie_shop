@@ -25,7 +25,6 @@ from .models import DesignerProfile, Post
 class DesignerProfileForm(forms.ModelForm):
     class Meta:
         model = DesignerProfile
-        # Виключаємо 'user', бо ми прив'яжемо його автоматично у views
         fields = ['channel_name', 'full_name', 'phone', 'email', 'specialization', 'about']
         widgets = {
             'channel_name': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Наприклад: Vintage Style'}),
