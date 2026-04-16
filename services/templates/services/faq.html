@@ -1,0 +1,94 @@
+{% extends 'services/base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold text-uppercase" style="font-family: 'Playfair Display', serif; letter-spacing: 2px;">
+            Відповіді на часті запитання
+        </h1>
+        <hr class="mx-auto" style="width: 50px; height: 2px; background-color: #000; opacity: 1;">
+        <p class="text-muted mt-3">Все, що ви хотіли знати про роботу нашого ательє</p>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-9">
+            <div class="accordion accordion-flush" id="faqAccordion">
+                </div>
+        </div>
+    </div>
+</div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="accordion accordion-flush" id="faqAccordion">
+
+    <div class="accordion-item border-bottom">
+        <h2 class="accordion-header" id="headingOne">
+            <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                Як записатися на примірку чи ремонт?
+            </button>
+        </h2>
+        <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body text-muted">
+                Ви можете записатися через форму на нашому сайті (обравши потрібну категорію послуг), написати нам в Instagram або просто зателефонувати. Ми працюємо за попереднім записом, щоб приділити вам максимум уваги.
+            </div>
+        </div>
+    </div>
+
+    <div class="accordion-item border-bottom">
+        <h2 class="accordion-header" id="headingTwo">
+            <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                Чи виконуєте ви терміновий ремонт одягу?
+            </button>
+        </h2>
+        <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body text-muted">
+                Так, ми надаємо послуги експрес-ремонту (наприклад, підшити штани чи замінити бігунок на блискавці) протягом 2-4 годин. Така послуга оплачується за тарифом +50% до основної вартості.
+            </div>
+        </div>
+    </div>
+
+    <div class="accordion-item border-bottom">
+        <h2 class="accordion-header" id="headingThree">
+            <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                Чи допомагаєте ви з вибором тканини для індивідуального пошиття?
+            </button>
+        </h2>
+        <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body text-muted">
+                Звісно! Наша консультація стиліста включає допомогу у виборі матеріалу, підбір фурнітури та створення ескізу майбутнього виробу.
+            </div>
+        </div>
+    </div>
+
+    <div class="accordion-item border-bottom">
+        <h2 class="accordion-header" id="headingFour">
+            <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour">
+                Працюєте ви зі шкірою та хутром?
+            </button>
+        </h2>
+        <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body text-muted">
+                Так, ми маємо спеціальне обладнання для роботи з делікатними та щільними матеріалами. Ми виконуємо реставрацію хутра, перекрій дублянок та ремонт шкіряних виробів.
+            </div>
+        </div>
+    </div>
+
+    <div class="accordion-item border-bottom">
+        <h2 class="accordion-header" id="headingFive">
+            <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive">
+                Які терміни виконання замовлення?
+            </button>
+        </h2>
+        <div id="collapseFive" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body text-muted">
+                Дрібний ремонт зазвичай займає 1-3 дні. Складний ремонт або підгонка по фігурі — 3-7 днів. Індивідуальне пошиття виробу триває від 10 до 21 дня залежно від кількості примірок.
+            </div>
+        </div>
+    </div>
+
+</div>
+        </div>
+    </div>
+</div>
+{% endblock %}

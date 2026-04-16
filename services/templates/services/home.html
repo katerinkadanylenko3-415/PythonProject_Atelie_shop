@@ -1,0 +1,223 @@
+{% extends 'services/base.html' %}
+
+{% block content %}
+<header class="py-5 bg-white">
+    <div class="container text-center">
+        <p class="text-uppercase mb-0" style="letter-spacing: 5px; color: #888; font-size: 0.9rem;">Ательє</p>
+        <h1 class="display-3 fw-bold text-uppercase mb-0"
+            style="font-family: 'Playfair Display', serif; letter-spacing: 5px; color: #212529;">
+            Maison de Couture
+        </h1>
+        <div class="d-flex justify-content-center my-3">
+            <div style="height: 2px; width: 60px; background-color: #212529;"></div>
+        </div>
+        <p class="lead text-muted text-uppercase small" style="letter-spacing: 3px;">
+            Майстерність у кожному шві
+        </p>
+    </div>
+</header>
+
+
+
+<div class="container my-5">
+    <div class="row g-4 text-center">
+        <div class="col-md-4 col-sm-6">
+            <a href="{% url 'gallery' %}" class="text-decoration-none text-dark d-block h-100">
+                <div class="p-4 border h-100 shadow-sm rounded bg-light service-card-mini">
+                    <i class="bi bi-images fs-2 mb-3 text-dark"></i>
+                    <h5 class="fw-bold">Галерея "До і Після"</h5>
+                    <p class="small text-muted">Подивіться на результати нашої роботи</p>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-4 col-sm-6">
+            <a href="{% url 'instagram_feed' %}" class="text-decoration-none text-dark d-block h-100">
+                <div class="p-4 border h-100 shadow-sm rounded bg-light service-card-mini">
+                    <i class="bi bi-instagram fs-2 mb-3 text-dark"></i>
+                    <h5 class="fw-bold">Інстаграм</h5>
+                    <p class="small text-muted">Слідкуйте за новинками @atelier_maison</p>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-4 col-sm-6">
+            <a href="{% url 'discount_list' %}" class="text-decoration-none text-dark d-block h-100">
+                <div class="p-4 border h-100 shadow-sm rounded bg-light service-card-mini">
+                    <div class="mb-2"><span class="badge bg-danger">АКЦІЇ %</span></div>
+                    <h5 class="fw-bold">Знижки</h5>
+                    <p class="small text-muted">Найкращі пропозиції сезону</p>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-4 col-sm-6">
+            <a href="{% url 'designers_list' %}" class="text-decoration-none text-dark d-block h-100">
+                <div class="p-4 border h-100 shadow-sm rounded bg-light service-card-mini">
+                    <i class="bi bi-person-badge fs-2 mb-3 text-dark"></i>
+                    <h5 class="fw-bold">Наші дизайнери</h5>
+                    <p class="small text-muted">Команда професіоналів</p>
+                </div>
+            </a>
+        </div>
+
+<div class="col-md-4 col-sm-6">
+    <a href="{% url 'chat_bot' %}" class="text-decoration-none text-dark d-block h-100">
+        <div class="p-4 border h-100 shadow-sm rounded bg-light service-card-mini">
+            <i class="bi bi-chat-dots fs-2 mb-3 text-primary"></i>
+            <h5 class="fw-bold">Чат-бот</h5>
+            <p class="small text-muted">Швидка консультація онлайн</p>
+        </div>
+    </a>
+</div>
+
+        <div class="col-md-4 col-sm-6">
+            <a href="{% url 'faq' %}" class="text-decoration-none text-dark d-block h-100">
+                <div class="p-4 border h-100 shadow-sm rounded bg-light service-card-mini">
+                    <i class="bi bi-patch-question fs-2 mb-3 text-dark"></i>
+                    <h5 class="fw-bold">FAQ</h5>
+                    <p class="small text-muted">Відповіді на питання</p>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+
+<hr class="container my-5" style="opacity: 0.1;">
+
+<div class="container my-5">
+    {% if request.session.is_designer_mode %}
+        <div class="card border-0 shadow-sm p-4 text-center bg-light">
+            <h5 class="fw-bold mb-3 text-uppercase" style="letter-spacing: 1px;">Ви працюєте в режимі дизайнера 🛠️</h5>
+            <div class="d-flex justify-content-center gap-3">
+                <a href="{% url 'designer_dashboard' %}" class="btn btn-dark px-4 py-2 text-uppercase small">Перейти в кабінет</a>
+                <a href="{% url 'switch_to_client' %}" class="btn btn-outline-danger px-4 py-2 text-uppercase small">Вийти з режиму</a>
+            </div>
+        </div>
+
+    {% elif request.session.role_selected == 'client' %}
+        <div class="card border-0 shadow-sm p-4 text-center bg-light">
+            <h5 class="fw-bold mb-3 text-uppercase" style="letter-spacing: 1px;">Ви увійшли як клієнт ✨</h5>
+            <div class="d-flex justify-content-center gap-3">
+                <a href="{% url 'dashboard' %}" class="btn btn-dark px-4 py-2 text-uppercase small">Перейти в кабінет</a>
+                <a href="{% url 'reset_role' %}" class="btn btn-outline-danger px-4 py-2 text-uppercase small">Змінити роль</a>
+            </div>
+        </div>
+
+    {% else %}
+        <div class="card border-0 shadow-sm p-4 text-center bg-light">
+            <h5 class="fw-bold mb-4 text-uppercase" style="letter-spacing: 1px;">Оберіть режим роботи:</h5>
+            <div class="d-flex justify-content-center gap-3">
+                <a href="{% url 'switch_to_designer' %}" class="btn btn-outline-dark px-4 py-2 text-uppercase">Я ДИЗАЙНЕР</a>
+                <a href="{% url 'set_role_client' %}" class="btn btn-outline-dark px-4 py-2 text-uppercase">Я КЛІЄНТ</a>
+            </div>
+        </div>
+    {% endif %}
+</div>
+
+<div class="container pb-5">
+    <h2 class="text-center text-uppercase mb-5" style="letter-spacing: 3px; font-family: 'Playfair Display', serif;">
+        Наші Послуги
+    </h2>
+    <div class="row g-4">
+        {% for cat in categories %}
+        <div class="col-md-6 col-lg-4">
+            <a href="{{ cat.get_absolute_url }}" class="text-decoration-none">
+                <div class="card h-100 service-card text-white border-0 overflow-hidden" style="min-height: 350px; position: relative;">
+                    {% if cat.image %}
+                        <img src="{{ cat.image.url }}" class="card-img h-100 object-fit-cover" alt="{{ cat.name }}">
+                    {% else %}
+                        <div class="bg-secondary h-100 d-flex align-items-center justify-content-center">
+                            <i class="bi bi-scissors fs-1"></i>
+                        </div>
+                    {% endif %}
+
+                    <div class="card-img-overlay d-flex flex-column justify-content-end align-items-center bg-dark bg-opacity-25 pb-4 text-center">
+                        <h3 class="fw-bold text-uppercase border-bottom border-2 pb-2 text-white"
+                            style="text-shadow: 2px 2px 4px rgba(0,0,0,0.5); letter-spacing: 2px;">
+                            {{ cat.name }}
+                        </h3>
+                        <p class="mt-2 text-white small text-uppercase" style="letter-spacing: 1px;">Докладніше &rarr;</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+
+<style>
+    .service-card {
+        transition: all 0.4s ease-in-out;
+    }
+    .service-card:hover {
+        transform: scale(1.03);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.2) !important;
+    }
+    .service-card img {
+        transition: transform 0.6s ease;
+    }
+    .service-card:hover img {
+        transform: scale(1.1); /* Легкий зум фото при наведенні */
+    }
+    .object-fit-cover {
+        object-fit: cover;
+    }
+</style>
+
+
+
+
+
+
+
+
+
+<footer class="py-4 mt-5 bg-dark text-white">
+    <div class="container text-center">
+        <div class="d-flex justify-content-center align-items-center flex-column flex-md-row gap-2">
+            <span class="fw-bold text-uppercase" style="letter-spacing: 2px; font-size: 0.85rem; color: #ffffff;">
+                Maison de Couture
+            </span>
+            <span class="text-white-50 d-none d-md-inline">•</span>
+            <span class="small" style="letter-spacing: 2px; font-size: 0.85rem; color: #ffffff;">
+                З любов'ю до вашого стилю ❤️ 2026
+            </span>
+        </div>
+    </div>
+</footer>
+
+<style>
+    /* Додамо трохи плавності при скролі */
+    footer {
+        background-color: #031229; /* Дуже світлий сірий, майже білий */
+    }
+</style>
+
+<style>
+    .service-card-mini {
+        transition: all 0.3s ease;
+        border: 1px solid #eee !important;
+    }
+    .service-card-mini:hover {
+        transform: translateY(-5px);
+        background-color: #fff !important;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.08) !important;
+    }
+    .service-card {
+        transition: all 0.4s ease;
+    }
+    .service-card:hover {
+        transform: scale(1.02);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.3) !important;
+    }
+    .object-fit-cover {
+        object-fit: cover;
+    }
+    footer a:hover {
+        color: #fff !important;
+        transition: 0.3s;
+    }
+</style>
+{% endblock %}

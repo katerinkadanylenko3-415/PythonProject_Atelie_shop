@@ -1,0 +1,70 @@
+{% extends 'services/base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="text-center mb-5" style="font-family: 'Playfair Display', serif;">Акційні пропозиції</h1>
+
+    <div class="row justify-content-center">
+        {% for discount in discounts %}
+        <div class="col-md-8 mb-4">
+            <div class="card border-0 shadow-sm p-3 shadow-hover"
+                 style="cursor: pointer;"
+                 data-bs-toggle="modal"
+                 data-bs-target="#promoModal{{ discount.id }}">
+
+                <div class="row g-0 align-items-center">
+                    <div class="col-md-4 text-center">
+                        {% if discount.image %}
+                            <img src="{{ discount.image.url }}" class="img-fluid rounded" alt="{{ discount.title }}">
+                        {% endif %}
+                    </div>
+                    <div class="col-md-8">
+                        <div class="card-body">
+                            <h4 class="text-danger fw-bold text-uppercase">{{ discount.discount_percent }}</h4>
+                            <h5 class="fw-bold">{{ discount.title }}</h5>
+                            <p class="text-muted">{{ discount.description }}</p>
+                            <p class="small text-muted mb-0">Діє до: {{ discount.valid_until|date:"d.m.Y" }}</p>
+                            <div class="mt-2 text-primary small">Натисніть, щоб отримати промокод →</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="promoModal{{ discount.id }}" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content border-0 shadow-lg" style="border-radius: 20px;">
+                    <div class="modal-header border-0 pb-0">
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body text-center p-5">
+                        <div class="display-6 text-danger mb-3">🎁</div>
+                        <h3 class="fw-bold mb-3">Ваш промокод:</h3>
+                        <div class="p-3 bg-light border-dashed rounded" style="border: 2px dashed #dc3545;">
+                            <span class="h2 fw-bold text-uppercase" style="letter-spacing: 5px;">
+                                {{ discount.promo_code|default:"MAISON2026" }}
+                            </span>
+                        </div>
+                        <p class="mt-4 text-muted small">Покажіть цей код або назвіть його майстру під час замовлення.</p>
+                        <button class="btn btn-dark w-100 py-2 mt-3 text-uppercase fw-bold" data-bs-dismiss="modal">Зрозуміло</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+    .shadow-hover {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .shadow-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+    }
+    .border-dashed {
+        background-color: #f8f9fa;
+    }
+</style>
+{% endblock %}

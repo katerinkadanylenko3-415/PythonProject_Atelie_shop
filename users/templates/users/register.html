@@ -1,0 +1,29 @@
+{% extends 'services/base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5 shadow-sm p-4 bg-white rounded border-top border-dark border-3">
+            <h2 class="text-center mb-4" style="font-family: 'Playfair Display', serif;">Реєстрація в Ательє</h2>
+            <form method="POST">
+                {% csrf_token %}
+                {% for field in form %}
+                    <div class="mb-3">
+                        <label class="form-label small text-uppercase fw-bold">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.help_text %}
+                            <small class="text-muted d-block">{{ field.help_text }}</small>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+                <div class="d-grid mt-4">
+                    <button class="btn btn-dark btn-lg text-uppercase" type="submit">Зареєструватися</button>
+                </div>
+            </form>
+            <div class="border-top pt-3 mt-3 text-center">
+                <small class="text-muted">Вже маєте акаунт? <a href="{% url 'login' %}">Увійти</a></small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

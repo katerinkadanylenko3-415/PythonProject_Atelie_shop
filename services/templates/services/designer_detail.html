@@ -1,0 +1,22 @@
+{% extends 'services/base.html' %}
+
+{% block content %}
+<div class="container py-5 text-center">
+    <h2 class="fw-bold mb-2">{{ designer.user.username }}</h2>
+    <p class="text-muted">{{ designer.specialization }}</p>
+    <hr class="mx-auto" style="width: 50px; height: 2px; background-color: #212529;">
+    
+    <div class="row row-cols-1 row-cols-md-3 g-4 mt-4">
+        {% for post in posts %}
+            <div class="col">
+                <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+                    <img src="{{ post.image.url }}" class="card-img-top" style="height: 300px; object-fit: contain; background: #f8f9fa;">
+                    <div class="card-body">
+                        <h6 class="fw-bold mb-0">{{ post.title }}</h6>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

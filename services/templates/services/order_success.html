@@ -1,0 +1,17 @@
+{% extends 'services/base.html' %}
+
+{% block content %}
+<div class="container py-5 text-center">
+    <div class="row justify-content-center">
+        <div class="col-md-7 shadow-sm p-5 bg-white rounded border-top border-success border-3">
+            <h1 class="display-5 fw-bold mb-4" style="font-family: 'Playfair Display', serif;">Дякуємо за замовлення!</h1>
+            <p class="lead text-muted">Ваша заявка успішно надіслана до Maison de Couture. Наш майстер зв'яжеться з вами найближчим часом для уточнення деталей.</p>
+            <hr class="my-4">
+            <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+                <a href="{% url 'home' %}" class="btn btn-dark btn-lg px-4 gap-3 text-uppercase">На головну</a>
+                <a href="{% url 'dashboard' %}" class="btn btn-outline-secondary btn-lg px-4 text-uppercase">У кабінет</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

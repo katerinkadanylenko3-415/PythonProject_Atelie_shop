@@ -1,0 +1,23 @@
+{% extends "services/base.html" %}
+{% load crispy_forms_tags %}
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 border p-4 shadow-sm bg-light rounded">
+            <h2 class="text-center fw-bold mb-4" style="font-family: 'Playfair Display', serif;">Вхід в Ательє</h2>
+            <form method="POST">
+                {% csrf_token %}
+                {{ form|crispy }}
+                <div class="d-grid gap-2 mt-4">
+                    <button class="btn btn-dark fw-bold py-2" type="submit" style="letter-spacing: 1px;">УВІЙТИ</button>
+                </div>
+            </form>
+            <div class="text-center mt-4 pt-3 border-top">
+                <small class="text-muted">
+                    Ще не маєте акаунту? <a href="{% url 'register' %}" class="text-dark fw-bold text-decoration-none">Реєстрація</a>
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}

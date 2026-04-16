@@ -1,0 +1,78 @@
+{% extends 'services/base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card shadow-lg border-0" style="border-radius: 20px; overflow: hidden;">
+                <div class="card-header bg-dark text-white text-center py-3">
+                    <h5 class="mb-0 text-uppercase" style="letter-spacing: 2px;">Помічник Maison Assistant</h5>
+                </div>
+
+                <div class="card-body bg-light p-4" style="min-height: 400px; background-image: url('https://www.transparenttextures.com/patterns/cubes.png');">
+
+                    <div class="d-flex mb-3">
+                        <div class="bg-white p-3 rounded shadow-sm border" style="max-width: 80%; border-radius: 15px 15px 15px 0px !important;">
+                            <small class="text-muted d-block mb-1">Бот Maison</small>
+                            Вітаю! Я допоможу вам зорієнтуватися в послугах нашого ательє. Оберіть тему, яка вас цікавить. ✨
+                        </div>
+                    </div>
+
+                    {% if question %}
+                    <div class="d-flex justify-content-end mb-3">
+                        <div class="bg-dark text-white p-3 shadow-sm" style="max-width: 80%; border-radius: 15px 15px 0px 15px;">
+                            {{ question }}
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    {% if answer %}
+                    <div class="d-flex mb-3">
+                        <div class="bg-white p-3 rounded shadow-sm border" style="max-width: 80%; border-radius: 15px 15px 15px 0px !important;">
+                            <small class="text-muted d-block mb-1">Бот Maison</small>
+                            {{ answer }}
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="card-footer bg-white p-4 border-top-0">
+                    <p class="small text-muted mb-3 text-center text-uppercase fw-bold" style="letter-spacing: 1px;">Оберіть запитання:</p>
+                    <div class="row g-2">
+                        <div class="col-sm-6">
+                            <a href="?question=Який+у+вас+графік?&answer=Ми+працюємо+щодня+з+9:00+до+19:00,+неділя+-+вихідний.🕒"
+                               class="btn btn-outline-dark btn-sm w-100 text-start py-2">🕒 Графік роботи</a>
+                        </div>
+                        <div class="col-sm-6">
+                            <a href="?question=Де+ви+знаходитесь?&answer=Наша+адреса:+м.+Київ,+вул.+Центральна+10.+Чекаємо+на+вас!📍"
+                               class="btn btn-outline-dark btn-sm w-100 text-start py-2">📍 Наша адреса</a>
+                        </div>
+                        <div class="col-sm-6">
+                            <a href="?question=Скільки+чекати+на+замовлення?&answer=Термін+виконання+залежить+від+складності:+від+20+хвилин+до+7+днів.🧵"
+                               class="btn btn-outline-dark btn-sm w-100 text-start py-2">⏳ Терміни замовлення</a>
+                        </div>
+                        <div class="col-sm-6">
+                            <a href="?question=Чи+шиєте+ви+на+замовлення?&answer=Так!+Ми+створюємо+унікальні+сукні,+костюми+та+верхній+одяг.👗"
+                               class="btn btn-outline-dark btn-sm w-100 text-start py-2">👗 Індивідуальне пошиття</a>
+                        </div>
+                        <div class="col-sm-6">
+                            <a href="?question=Як+отримати+знижку?&answer=Підписуйтесь+на+наших+дизайнерів+та+слідкуйте+за+розділом+Акції!🎁"
+                               class="btn btn-outline-dark btn-sm w-100 text-start py-2">🎁 Знижки та бонуси</a>
+                        </div>
+                        <div class="col-sm-6">
+                            <a href="?question=Чи+працюєте+ви+зі+шкірою?&answer=Звісно!+У+нас+є+спеціальне+обладнання+для+ремонту+шкіри+та+хутра.🧥"
+                               class="btn btn-outline-dark btn-sm w-100 text-start py-2">🧥 Робота зі шкірою</a>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <a href="{% url 'home' %}" class="text-decoration-none text-muted small">
+                            <i class="bi bi-arrow-left"></i> Назад на головну
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

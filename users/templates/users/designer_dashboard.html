@@ -1,0 +1,70 @@
+{% extends 'services/base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <h1 class="text-center mb-4">Панель Дизайнера</h1>
+
+            {% if not profile %}
+                <div class="card shadow-sm border-0 p-4">
+                    <h3 class="mb-3 text-secondary">Створити свій канал</h3>
+                    <p class="small text-muted mb-4">* Поля з псевдонімом, телефоном та назвою обов'язкові для заповнення.</p>
+
+                    <form method="post">
+                        {% csrf_token %}
+                        {{ profile_form.as_p }}
+                        <button type="submit" class="btn btn-dark w-100 mt-3">Створити канал</button>
+                    </form>
+                </div>
+            {% else %}
+                <div class="card shadow-sm border-0 p-4 mb-5">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h2>{{ profile.channel_name }}</h2>
+                        <span class="badge bg-info text-dark">@{{ profile.nickname }}</span>
+                    </div>
+                    <hr>
+                    <p><strong>Спеціалізація:</strong> {{ profile.specialization }}</p>
+                    <p><strong>Контакти:</strong> {{ profile.phone }} | {{ profile.email }}</p>
+
+                    <button class="btn btn-outline-dark btn-sm mt-3" data-bs-toggle="collapse" data-bs-target="#postForm">
+                        + Створити новий пост
+                    </button>
+                </div>
+
+                <div class="collapse mb-5" id="postForm">
+                    <div class="card card-body border-dark shadow-sm">
+                        <h4>Нова публікація</h4>
+                        <form method="post" enctype="multipart/form-data">
+                            {% csrf_token %}
+                            {{ post_form.as_p }}
+                            <button type="submit" class="btn btn-success w-100">Опублікувати</button>
+                        </form>
+                    </div>
+                </div>
+
+                <h3 class="mb-3">Ваші останні роботи</h3>
+                <div class="row">
+                    {% for post in profile.posts.all %}
+                    <div class="col-md-6 mb-4">
+                        <div class="card h-100 shadow-sm border-0">
+                            <img src="{{ post.image.url }}" class="card-img-top" alt="Робота дизайнера">
+                            <div class="card-body">
+                                <p class="card-text">{{ post.description|truncatewords:20 }}</p>
+                                <small class="text-muted">{{ post.created_at|date:"d.m.Y" }}</small>
+                            </div>
+                        </div>
+                    </div>
+                    {% empty %}
+                        <p class="text-center text-muted">Ви ще не додали жодного посту.</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <div class="text-center mt-4">
+                <a href="{% url 'dashboard' %}" class="btn btn-link text-danger">Повернутися до ролі Клієнта</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

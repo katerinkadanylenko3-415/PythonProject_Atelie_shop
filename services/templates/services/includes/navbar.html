@@ -1,0 +1,58 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold text-uppercase" href="{% url 'home' %}"
+           style="font-family: 'Playfair Display', serif; letter-spacing: 2px;">
+            Maison de Couture
+        </a>
+
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav mx-auto text-uppercase small fw-bold" style="letter-spacing: 1px;">
+                <li class="nav-item">
+                    <a class="nav-link px-3 text-dark" href="{% url 'home' %}">Р“РѕР»РѕРІРЅР°</a>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle px-3 text-dark" href="#" role="button" data-bs-toggle="dropdown">
+                        РџРѕСЃР»СѓРіРё
+                    </a>
+                    <ul class="dropdown-menu border-0 shadow">
+                        <li><a class="dropdown-item py-2" href="#">РЈРєРѕСЂРѕС‡РµРЅРЅСЏ РІРёСЂРѕР±С–РІ</a></li>
+                        <li><a class="dropdown-item py-2" href="#">Р РµРјРѕРЅС‚ РѕРґСЏРіСѓ</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item py-2 fw-bold" href="#">Р’СЃС– РїРѕСЃР»СѓРіРё</a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link px-3 text-dark" href="#">РџСЂРѕ РЅР°СЃ</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link px-3 text-dark" href="#">РљРѕРЅС‚Р°РєС‚Рё</a>
+                </li>
+            </ul>
+
+            <ul class="navbar-nav ms-auto align-items-center">
+{% if user.is_authenticated %}
+    <span class="navbar-text me-3 small text-muted">Привіт, {{ user.username }}!</span>
+
+    {% if user.profile.role == 'designer' %}
+        <a class="nav-link fw-bold text-uppercase mx-2 border-bottom border-dark" href="{% url 'designer_dashboard' %}">Кабінет</a>
+    {% else %}
+        <a class="nav-link fw-bold text-uppercase mx-2 border-bottom border-success" href="{% url 'dashboard' %}">Кабінет</a>
+    {% endif %}
+
+    <form method="post" action="{% url 'logout' %}" class="d-inline ms-2">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-sm btn-outline-danger text-uppercase">Вийти</button>
+    </form>
+{% else %}
+    <a href="{% url 'login' %}" class="btn btn-sm btn-dark text-uppercase">Увійти</a>
+{% endif %}
+</ul>
+        </div>
+    </div>
+</nav>

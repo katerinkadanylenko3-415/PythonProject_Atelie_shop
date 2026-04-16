@@ -1,0 +1,56 @@
+{% extends 'services/base.html' %}
+{% block content %}
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h1>Особистий кабінет Замовника</h1>
+        <p class="lead">Вітаємо, {{ user.username }}! Тут ви можете стежити за своїми замовленнями.</p>
+        <a href="{% url 'switch_role' %}" class="btn btn-outline-dark btn-sm">Стати дизайнером</a>
+    </div>
+
+    <h3 class="mb-4">Мої замовлення</h3>
+
+    {% if orders %}
+        <div class="table-responsive">
+            <table class="table">
+    <thead>
+        <tr>
+            <th>№</th>
+            <th>Послуга</th>
+            <th>Дата</th>
+            <th>Статус</th>
+            <th>Коментар</th>
+            <th>Дія</th> </tr>
+    </thead>
+    <tbody>
+{% for order in orders %}
+<tr>
+    <td>{{ order.id }}</td>
+    <td>{{ order.service.name }}</td>
+
+    <td>{{ order.created_at|date:"d.m.Y H:i" }}</td>
+
+    <td>
+        <span class="badge bg-primary">{{ order.get_status_display }}</span>
+    </td>
+
+    <td>{{ order.message }}</td>
+
+<td>
+    <a href="{% url 'cancel_order' order.id %}" class="btn btn-outline-danger btn-sm"
+       onclick="return confirm('Ви впевнені?')">
+       Скасувати
+    </a>
+</td>
+
+</tr>
+{% endfor %}
+    </tbody>
+</table>
+        </div>
+    {% else %}
+        <div class="alert alert-info text-center">
+            Ви ще не робили замовлень. <a href="{% url 'home' %}" class="alert-link">Переглянути послуги</a>.
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

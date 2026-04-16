@@ -1,0 +1,50 @@
+{% extends 'services/base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="text-center mb-5">Наші дизайнери</h1>
+    <div class="row">
+        {% for designer in designers %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 text-center p-3 shadow-sm">
+                <div class="mx-auto bg-dark text-white rounded-circle d-flex align-items-center justify-content-center"
+                     style="width: 80px; height: 80px; font-size: 2rem;">
+                    {{ designer.nickname|first|upper }}
+                </div>
+                <div class="card-body">
+                    <h5 class="fw-bold">{{ designer.channel_name }}</h5>
+                    <p class="text-muted small">@{{ designer.nickname }}</p>
+
+                    <p class="small">Підписників: <span id="count-{{ designer.id }}">{{ designer.designer_followers_set.count }}</span></p>
+
+                    <button class="btn btn-outline-dark btn-sm w-100 subscribe-btn"
+                            data-id="{{ designer.id }}">
+                        Підписатися
+                    </button>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<script>
+document.querySelectorAll('.subscribe-btn').forEach(button => {
+    button.addEventListener('click', function() {
+        const designerId = this.getAttribute('data-id');
+
+        fetch(`/subscribe/${designerId}/`)
+            .then(response => response.json())
+            .then(data => {
+                // Оновлюємо текст кнопки
+                this.innerText = data.subscribed ? 'Відписатися' : 'Підписатися';
+                this.classList.toggle('btn-dark', data.subscribed);
+                this.classList.toggle('btn-outline-dark', !data.subscribed);
+
+                // Оновлюємо число підписників
+                document.getElementById(`count-${designerId}`).innerText = data.followers_count;
+            });
+    });
+});
+</script>
+{% endblock %}
